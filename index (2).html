@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내가 사장님이라면? 나의 협찬 섭외 유형 테스트 | 딱플</title>
+<meta name="description" content="질문 몇 개로 알아보는 나의 협찬 섭외 유형. 장사를 안 해 봤어도 할 수 있어요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="내가 사장님이라면? 나의 협찬 섭외 유형 테스트">
+<meta property="og:description" content="질문 몇 개로 알아보는 나의 협찬 섭외 유형. 장사를 안 해 봤어도 할 수 있어요.">
+<meta name="theme-color" content="#F96A0A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F96A0A'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='11' cy='13' r='2.6'/%3E%3Ccircle cx='21' cy='13' r='2.6'/%3E%3C/g%3E%3Cpath d='M8 19q8 8 16 0' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700&display=swap">
+
+<script>
+/* ============================================================
+   ★ 여기만 고치면 됩니다
+   ============================================================ */
+const SETTINGS = {
+  // 결과 아래 버튼을 누르면 열릴 체험 도구 주소
+  TRY_URL: "try.html",
+
+  // [링크 복사]에 담길 테스트 주소. 비워 두면 지금 열려 있는 페이지 주소를 씁니다.
+  SHARE_URL: "",
+
+  // 유형을 나누는 기준 점수 (이 점수 이상이면 '높음')
+  P_HIGH: 6,   // 협찬 계정 찾기의 어려움 0~12점
+  I_HIGH: 3    // 추천 서비스에 대한 관심도 0~6점
+};
+</script>
+
+<style>
+:root{
+  --o:#F96A0A; --ink:#2A1608; --bg:#FFF8F1; --o2:#FFE6D3; --line:#F1D3BC; --sub:#6B5446; --y:#FFD66B;
+  --display:"Jua","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--o2);color:var(--ink);font-family:var(--body);font-weight:500;line-height:1.5;word-break:keep-all;overflow-wrap:break-word}
+button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{border:0;background:none;cursor:pointer}
+h1,h2{font-family:var(--display);font-weight:400;outline:none}
+svg{display:block}
+:focus-visible{outline:3px solid #2F6BFF;outline-offset:3px}
+
+#app{max-width:430px;margin:0 auto;min-height:100vh;min-height:100svh;background:var(--bg);position:relative;overflow-x:clip}
+.screen{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
+  padding:max(16px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom))}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:12px 16px;border-radius:999px;
+  font-family:var(--display);font-size:19px;line-height:1.25;text-align:center;text-decoration:none;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-line{background:#fff;box-shadow:inset 0 0 0 2px var(--line)}
+.logo{display:inline-flex;align-items:center;gap:7px;font-family:var(--display);font-size:22px;line-height:1}
+.logo svg{width:36px;height:auto}
+
+/* 시작 */
+.start{background:var(--o);overflow:hidden}
+.start .ask{align-self:flex-start;background:#fff;border-radius:22px 22px 22px 6px;padding:9px 18px;font-family:var(--display);font-size:20px;margin-top:clamp(14px,3.6svh,34px)}
+.start h1{font-size:clamp(42px,13vw,57px);line-height:1.08;margin-top:12px}
+.start .sub{font-size:15.5px;margin-top:12px}
+.start .art{flex:1;display:flex;align-items:center;justify-content:center;min-height:120px;margin:8px 0}
+.start .art svg{width:min(80%,calc((100svh - 390px)*1.36),320px);height:auto;overflow:visible}
+
+/* 질문 : 메시지를 주고받는 화면 */
+.head{display:flex;align-items:center;gap:10px;min-height:44px}
+.back{min-width:44px;min-height:44px;margin-left:-10px;font-size:22px;line-height:1}
+.count{margin-left:auto;font-family:var(--display);font-size:18px}
+.dots{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
+.dots svg{width:100%;height:auto;max-height:46px}
+.chat{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding-top:14px}
+.log{flex:1 1 0;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;font-size:14px;line-height:1.4;color:var(--sub);
+  -webkit-mask-image:linear-gradient(transparent,#000 56px);mask-image:linear-gradient(transparent,#000 56px)}
+.log p{flex:none;max-width:78%;padding:9px 14px}
+.log .q{align-self:flex-start;background:#fff;border-radius:18px 18px 18px 5px}
+.log .me{align-self:flex-end;background:var(--o2);border-radius:18px 18px 5px 18px}
+.from{display:flex;align-items:flex-end;gap:8px;margin:16px 0 18px}
+.from .face{width:58px;flex:none}
+.from h2{background:#fff;border-radius:24px 24px 24px 6px;box-shadow:0 6px 22px rgba(120,50,0,.1);padding:15px 18px;font-size:clamp(21px,6.2vw,26px);line-height:1.3;text-wrap:balance}
+.opts{display:grid;gap:9px;list-style:none;justify-items:end}
+.opt{min-height:52px;max-width:100%;padding:11px 18px;border-radius:26px 26px 8px 26px;background:#fff;box-shadow:inset 0 0 0 2px var(--o);
+  text-align:left;font-size:16px;line-height:1.4;text-wrap:balance;transition:transform .12s,background-color .12s}
+.opt:active{transform:scale(.98)}
+.opt[aria-pressed=true]{background:var(--o)}
+@media (hover:hover){.opt:hover:not([aria-pressed=true]){background:var(--o2)}}
+
+/* 결과 */
+.result{background:var(--page);padding:max(12px,env(safe-area-inset-top)) 14px max(20px,env(safe-area-inset-bottom))}
+.box{container-type:inline-size;width:min(100%,max(260px,calc((100vh - 24px)*.583)));width:min(100%,max(260px,calc((100svh - 24px)*.583)));margin:0 auto}
+/* 카드는 너비에 맞춰 통째로 커지고 작아져서 어느 휴대폰에서나 한 화면에 들어옵니다 */
+.card{position:relative;width:100%;height:171.5cqw;border-radius:8cqw;overflow:hidden;background:var(--c);color:var(--f);display:flex;flex-direction:column;padding:6cqw 6cqw 5.5cqw}
+.card .top{display:flex;justify-content:space-between;align-items:center;font-size:4.1cqw}
+.card .logo{font-size:6cqw;gap:1.6cqw}.card .logo svg{width:10.5cqw}
+.card h2{font-size:17.6cqw;line-height:1.04;white-space:nowrap;margin-top:4.5cqw}
+.card .line{font-size:4.7cqw;font-weight:700;line-height:1.4;margin-top:2.5cqw;text-wrap:balance}
+.card .art{flex:1 1 0;min-height:0;position:relative}
+.card .art svg{position:absolute;left:6cqw;top:2.5cqw;width:76cqw;height:calc(100% - 5cqw)}
+.card .say{position:relative;align-self:flex-end;max-width:86cqw;background:#fff;color:var(--ink);border-radius:7cqw 7cqw 2cqw 7cqw;padding:3.4cqw 5cqw;font-family:var(--display);font-size:5.7cqw;line-height:1.3;text-wrap:balance}
+.card .match{margin-top:3.4cqw;font-size:4.1cqw}
+.card .match b{font-family:var(--display);font-weight:400;font-size:5.2cqw;margin-left:1.5cqw}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.result .btn-line,.result .foot{--line:rgba(42,22,8,.16)}
+.service .btn{background:var(--c);color:var(--f)}
+.service{margin-top:28px;padding:0 6px}
+.service p{font-size:17px;line-height:1.6;margin-bottom:14px;text-wrap:pretty}
+.service .small,.foot{font-size:14px;color:var(--sub);text-align:center}
+.service .small{margin:12px 0 0}
+.foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line)}
+
+.copybox{margin-top:12px}
+.copybox label{display:block;font-size:14px;margin-bottom:6px}
+.copybox textarea{width:100%;height:104px;padding:12px;border:2px solid var(--line);border-radius:14px;font:500 16px/1.5 var(--body);color:var(--ink);background:#fff;resize:none}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);width:max-content;max-width:calc(100vw - 40px);
+  padding:12px 20px;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;text-align:center;opacity:0;pointer-events:none;transition:.2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:no-preference){
+  .from{animation:in .28s ease-out}
+  .opts li{animation:in .28s ease-out backwards}
+  .opts li:nth-child(1){animation-delay:.06s}.opts li:nth-child(2){animation-delay:.1s}.opts li:nth-child(3){animation-delay:.14s}.opts li:nth-child(4){animation-delay:.18s}
+  .bob{animation:bob 2.6s ease-in-out infinite alternate}
+  @keyframes in{from{opacity:0;transform:translateY(12px)}}
+  @keyframes bob{to{transform:translateY(-8px)}}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript>이 테스트를 하려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+
+<script>
+/* ---------- 시작 질문 (점수 없음) : 결과 아래 버튼만 달라집니다 ---------- */
+const WARMUP = { face:"hi", q:"먼저 하나만!<br>지금 온라인에서 무언가 팔고 있나요?", a:["혼자 팔아요","함께 팔아요","준비 중이에요","아직은 상상만 해요"] };
+const ONLY_IMAGINE = 3;
+const INTRO = "안녕하세요, 딱플이에요! 정답은 없으니 떠오르는 대로 골라 주세요.";
+
+/* ---------- 질문과 점수 : [보기, 점수] ---------- */
+const QUESTIONS = [
+  { axis:"P", face:"hi", q:"협찬할 인플루언서를 찾기로 한 날, 나의 첫 행동은?", a:[
+    ["해시태그를 타고 프로필을 하나씩 다 열어 본다.",3],
+    ["비슷한 상품을 소개한 계정부터 뒤져 본다.",2],
+    ["주변 사장님에게 누가 좋았는지 물어본다.",1],
+    ["눈여겨본 계정에 바로 연락한다.",0]]},
+  { axis:"P", face:"tired", q:"밤 11시 40분,<br>내 휴대폰 화면은?", a:[
+    ["서른 번째 프로필을 보는 중이다.",3],
+    ["저장한 계정이 너무 많아 못 고르는 중이다.",2],
+    ["후보 세 명을 놓고 고민하는 중이다.",1],
+    ["이미 정해 놓고 꿀잠 자는 중이다.",0]]},
+  { axis:"P", face:"wow", q:"큰맘 먹고 보낸 협찬 상품, 2주 뒤 내 모습은?", a:[
+    ["주문창 새로고침만 100번째",3],
+    ["좋아요 수 보며 애써 웃는 중",2],
+    ["주문은 왔는데 누구 덕인지 추리 중",1],
+    ["택배 상자가 모자라서 뛰는 중",0]]},
+  { axis:"P", face:"wow", q:"5만 명 계정과 3천 명 계정에서 동시에 답장이 왔다!", a:[
+    ["결정 못 하고 답장을 이틀째 미룬다.",3],
+    ["숫자에 홀려 5만 명에게 바로 답한다.",2],
+    ["댓글 300개를 다 읽고 정한다.",1],
+    ["3초 만에 느낌 오는 쪽을 고른다.",0]]},
+  { axis:"I", face:"hi", q:"협찬 준비 중 딱 하나를 대신해 준다면?", a:[
+    ["내 상품에 맞는 인플루언서 찾기",3],
+    ["협찬비가 얼마일지 미리 알아보기",3],
+    ["섭외 메시지 첫 문장 쓰기",2],
+    ["직접 하는 게 좋아서 딱히 없어요.",0]]},
+  { axis:"I", face:"wink", q:"나 대신 인플루언서를 골라 주는 비서가 생겼다!", a:[
+    ["출근 첫날부터 일을 전부 맡긴다.",3],
+    ["왜 골랐는지 듣고 맡긴다.",2],
+    ["고마운데 결국 내가 다시 본다.",0],
+    ["커피 심부름만 시킨다.",0]]}
+];
+
+/* ---------- 결과 4개 (c = 카드·버튼 색, f = 그 위의 글자색, bg = 결과 화면 배경) ---------- */
+const TYPES = {
+  A:{ name:"밤샘 계정 탐험가", br:"밤샘 계정<br>탐험가", match:"C", c:"#2E2A78", f:"#FFF8F1", bg:"#E8E7FA",
+      line:"오늘 밤도 프로필 서른 개를 여행합니다.",
+      share:"나 뭐 하나 고르는 데 밤새우는 사람이래. 너는?",
+      msg:"프로필 서른 개, 이제 그만 열어도 돼요. 상품 링크를 넣으면 어울리는 계정 5개를 골라 드려요." },
+  B:{ name:"뚝심의 손품 장인", br:"뚝심의<br>손품 장인", match:"D", c:"#6FD3A5", f:"#2A1608", bg:"#E4F7EE",
+      line:"오래 걸려도 내 눈으로 봐야 마음이 놓입니다.",
+      share:"남이 추천해 줘도 결국 내가 다시 찾아보는 사람이래. 너는?",
+      msg:"직접 봐야 마음이 놓이죠. 추천한 이유까지 적힌 계정 5개부터 살펴보세요." },
+  C:{ name:"섭외 치트키 수집가", br:"섭외 치트키<br>수집가", match:"A", c:"#F96A0A", f:"#2A1608", bg:"#FFEEE0",
+      line:"쉬운 길이 있다면 굳이 돌아가지 않습니다.",
+      share:"쉬운 길 두고 절대 안 돌아가는 사람이래. 너는?",
+      msg:"찾던 치트키가 여기 있어요. 상품 링크 하나로 계정 추천부터 섭외 메시지 초안까지 받아 보세요." },
+  D:{ name:"타고난 섭외왕", br:"타고난<br>섭외왕", match:"B", c:"#FFD23F", f:"#2A1608", bg:"#FFF8D9",
+      line:"딱 보면 압니다. 이 사람이 내 상품을 팔아 줄지.",
+      share:"사람 보는 데 3초면 끝나는 사람이래. 너는?",
+      msg:"사람 보는 눈은 이미 충분해요. 섭외 메시지 쓰는 시간만 줄여 보세요." }
+};
+
+function score(answers){
+  const s = {P:0, I:0};
+  answers.forEach((pick,i) => { s[QUESTIONS[i].axis] += QUESTIONS[i].a[pick][1]; });
+  return s;
+}
+function classify({P,I}){
+  const p = P >= SETTINGS.P_HIGH, i = I >= SETTINGS.I_HIGH;
+  return p ? (i ? "A" : "B") : (i ? "C" : "D");
+}
+
+/* ---------- 로고와 캐릭터 (SVG) ----------
+   맞물린 두 얼굴 : 왼쪽은 사장님, 오른쪽은 인플루언서 */
+const K="#2A1608", O="#F96A0A", Y="#FFD66B", BL="#2F6BFF", CR="#FFF8F1";
+const dL="M140 180H222C292 180 342 245 342 325C342 405 292 470 222 470H140C98 470 65 437 65 395V255C65 213 98 180 140 180ZM154 240H218C252 240 278 278 278 325C278 372 252 410 218 410H154C143 410 135 402 135 391V259C135 248 143 240 154 240Z";
+const dR="M338 180H500C542 180 575 213 575 255V395C575 437 542 470 500 470H328C305 470 288 453 288 437C288 420 305 405 328 405H480C492 405 500 397 500 385V262C500 250 492 240 480 240H360C340 240 325 228 325 212V193C325 186 331 180 338 180Z";
+const cL="M154 238H218C252 238 280 278 280 325C280 372 252 412 218 412H154C143 412 133 402 133 391V259C133 248 143 238 154 238Z";
+const cR="M331 238H480C492 238 502 250 502 262V385C502 397 492 407 480 407H331C341 388 350 356 350 325C350 292 341 260 331 238Z";
+const logoSvg = (color,bg) => `<svg viewBox="40 150 560 350" aria-hidden="true"><path fill="${color}" fill-rule="evenodd" d="${dL}"/><path fill="${color}" stroke="${bg}" stroke-width="16" paint-order="stroke" d="${dR}"/><g fill="${color}"><ellipse cx="246" cy="295" rx="9" ry="14"/><ellipse cx="378" cy="295" rx="9" ry="14"/></g><path fill="none" stroke="${color}" stroke-width="8" stroke-linecap="round" d="M233 326Q246 342 259 326M365 326Q378 342 391 326"/></svg>`;
+const pair = (color,bg,face=CR) => `<path fill="${color}" fill-rule="evenodd" d="${dL}"/><path fill="${face}" d="${cL}"/><path fill="${color}" stroke="${bg}" stroke-width="16" paint-order="stroke" d="${dR}"/><path fill="${face}" d="${cR}"/>`;
+const ln = (d,w=8,c=K) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const dot = (x,y,r=11) => `<ellipse cx="${x}" cy="${y}" rx="${r*.86}" ry="${r*1.15}" fill="${K}"/><circle cx="${x+r*.28}" cy="${y-r*.42}" r="${r*.3}" fill="#fff"/>`;
+const cheek = (...xs) => xs.map(x=>`<ellipse cx="${x}" cy="342" rx="12" ry="7" fill="${O}" opacity=".35"/>`).join("");
+const star = (x,y,r,c=Y) => `<path transform="translate(${x} ${y}) scale(${r/10})" d="M0-10Q1.5-1.5 10 0Q1.5 1.5 0 10Q-1.5 1.5-10 0Q-1.5-1.5 0-10Z" fill="${c}"/>`;
+const heart = (x,y,s,c=O) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 9C-12 0-10-9-4-9C-1-9 0-6 0-5C0-6 1-9 4-9C10-9 12 0 0 9Z" fill="${c}"/>`;
+const art = inner => `<svg viewBox="20 60 600 440" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">${inner}</svg>`;
+
+const smileL = dot(182,312)+dot(234,312)+ln("M190 345Q208 364 226 345");
+const smileR = dot(400,312)+dot(452,312)+ln("M408 345Q426 364 444 345");
+
+const CHARACTERS = {
+  // 머리 전등을 켠 사장님과 잠든 인플루언서
+  A: c => `<path d="M208 178L40 40L330 40Z" fill="${Y}" opacity=".28"/><g class="bob"><circle cx="520" cy="110" r="38" fill="${Y}"/><circle cx="502" cy="100" r="34" fill="${c}"/></g>`+star(420,96,13)+star(588,176,9)+star(48,150,11)+pair(O,c)+
+    `<path d="M74 212Q208 152 330 246" fill="none" stroke="${CR}" stroke-width="20"/><rect x="172" y="152" width="70" height="50" rx="16" fill="${CR}"/><circle cx="207" cy="177" r="17" fill="${Y}"/>`+
+    `<circle cx="182" cy="314" r="21" fill="#fff" stroke="${K}" stroke-width="6"/><circle cx="234" cy="314" r="21" fill="#fff" stroke="${K}" stroke-width="6"/><path d="M161 312A21 21 0 0 1 203 312ZM213 312A21 21 0 0 1 255 312Z" fill="${O}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/><circle cx="186" cy="321" r="7" fill="${K}"/><circle cx="238" cy="321" r="7" fill="${K}"/>`+ln("M168 346Q180 353 192 347M224 347Q236 353 248 346",4)+ln("M194 374Q201 367 208 374T222 374",7)+
+    ln("M384 314Q400 328 416 314M436 314Q452 328 468 314")+`<ellipse cx="426" cy="354" rx="10" ry="12" fill="${K}"/>`+
+    `<g font-family="Jua,sans-serif" fill="${CR}"><text x="524" y="236" font-size="0">z</text><text x="454" y="164" font-size="38">z</text><text x="484" y="140" font-size="28">z</text></g>`,
+  // 머리띠를 맨 사장님이 돋보기로 뜯어보는 중
+  B: c => pair(O,c)+
+    `<path d="M70 226Q206 158 326 236" fill="none" stroke="${BL}" stroke-width="30"/><path d="M76 222L28 190L36 240ZM76 226L24 262L66 268Z" fill="${BL}" stroke="${BL}" stroke-width="8" stroke-linejoin="round"/><circle cx="76" cy="224" r="17" fill="${BL}" stroke="${c}" stroke-width="5"/>`+
+    dot(166,314)+ln("M148 284L182 294",9)+ln("M166 376H200")+
+    dot(408,308,13)+dot(460,308,13)+ln("M416 356Q434 344 452 356")+`<path d="M484 262Q500 286 484 292Q468 286 484 262Z" fill="${BL}"/><path d="M540 118Q560 148 540 156Q520 148 540 118Z" fill="${BL}" opacity=".75"/>`+
+    `<g class="bob"><path d="M276 358L318 414" stroke="${K}" stroke-width="24" stroke-linecap="round"/><circle cx="244" cy="314" r="49" fill="#fff" stroke="${K}" stroke-width="14"/><ellipse cx="246" cy="318" rx="20" ry="25" fill="${K}"/><circle cx="254" cy="307" r="7.5" fill="#fff"/></g>`,
+  // 황금 열쇠를 찾아낸 사장님과 별 눈 인플루언서
+  C: c => pair("#fff",c,Y)+
+    dot(182,312,13)+ln("M216 314Q234 296 252 314",9)+`<path d="M180 344H234Q230 376 207 376Q184 376 180 344Z" fill="${K}"/><path d="M194 366Q207 356 220 366Q214 376 207 376Q200 376 194 366Z" fill="${O}"/>`+
+    star(400,312,25,K)+star(452,312,25,K)+`<path d="M402 346H450Q446 374 426 374Q406 374 402 346Z" fill="${K}"/>`+
+    `<g class="bob"><g transform="rotate(-18 300 120)"><path d="M330 108H468V132H452V156H430V132H412V148H392V132H330Z" fill="${Y}" stroke="${K}" stroke-width="9" stroke-linejoin="round"/><circle cx="292" cy="120" r="44" fill="${Y}" stroke="${K}" stroke-width="9"/><circle cx="280" cy="120" r="15" fill="${c}" stroke="${K}" stroke-width="9"/></g></g>`+star(168,128,20,"#fff")+star(538,128,16,"#fff")+star(120,150,10,"#fff"),
+  // 왕관을 쓴 사장님과 하트 눈 인플루언서
+  D: c => pair(O,c)+
+    `<g class="bob"><path d="M128 184L108 88L162 130L204 70L244 130L300 92L276 190Q204 164 128 184Z" fill="${BL}" stroke="${BL}" stroke-width="10" stroke-linejoin="round"/><circle cx="204" cy="140" r="11" fill="#fff"/><circle cx="156" cy="153" r="8" fill="#fff"/><circle cx="250" cy="155" r="8" fill="#fff"/></g>`+
+    ln("M164 316Q182 298 200 316M216 316Q234 298 252 316",9)+ln("M182 350Q210 378 236 344",9)+cheek(158,258)+
+    heart(398,312,2.3)+heart(454,312,2.3)+`<path d="M402 346H450Q446 374 426 374Q406 374 402 346Z" fill="${K}"/>`+
+    `<path d="M424 84H556Q580 84 580 108V136Q580 160 556 160H462L432 180L436 160H424Q400 160 400 136V108Q400 84 424 84Z" fill="#fff"/>`+heart(442,123,1.9)+heart(490,123,1.9)+heart(538,123,1.9)+`<circle cx="580" cy="88" r="17" fill="${BL}"/><path d="M576 82L581 79V97" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`
+};
+const character = k => art(CHARACTERS[k](TYPES[k].c));
+
+// 시작 화면 : 맞물린 두 얼굴 주위로 프로필이 떠다님
+function heroArt(){
+  const p = (x,y,r,c,m) => `<g class="bob" style="animation-delay:-${(x%7)*.4}s"><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><g transform="translate(${x} ${y}) scale(${r/30})"><circle cx="-9" cy="-4" r="3.6" fill="${K}"/><circle cx="9" cy="-4" r="3.6" fill="${K}"/><path d="${m}" fill="none" stroke="${K}" stroke-width="3.6" stroke-linecap="round"/></g></g>`;
+  const s="M-9 8Q0 17 9 8", f="M-7 11H7", w="M-9 12Q0 5 9 12";
+  return art(p(96,112,34,"#FFB38A",f)+p(206,92,24,"#9CC0FF",s)+p(318,120,30,Y,w)+p(440,90,27,"#FF9FBF",s)+p(552,122,36,"#8FE0B8",f)+
+    pair("#fff",O,"#FFE6D3")+smileL+smileR+cheek(164,254,382,470));
+}
+// 질문 옆 작은 얼굴
+const MINI = {
+  hi:"M31 29V29M49 29V29|M31 45Q40 55 49 45", tired:"M26 31H36M44 31H54|M34 50Q40 45 46 50",
+  wow:"M31 29V29M49 29V29|M40 49V49", wink:"M31 29V29M44 31Q49 25 54 31|M31 45Q40 55 49 45"
+};
+function miniFace(k){
+  const [e,m] = MINI[k].split("|");
+  return `<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="${O}"/><rect x="15" y="14" width="50" height="50" rx="22" fill="${CR}"/>${ln(e,k==="tired"?4.5:k==="wink"?7:8)}${ln(m,k==="wow"?12:4.5)}</svg>`;
+}
+const progressFace = on => `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="${on?O:"#FFE6D3"}"/>${on?ln("M17 20V20M31 20V20",6)+ln("M16 29Q24 38 32 29",3.6):ln("M13 21H20M28 21H35",3,"#A98468")}</svg>`;
+
+/* ---------- 화면 : 0 시작, 1 시작 질문, 2~7 질문, 8 결과 ---------- */
+const app = document.getElementById("app");
+const N = QUESTIONS.length, RESULT = N + 2;
+let step = 0, seller = null, answers = [], timer = 0;
+
+function show(html){
+  app.innerHTML = html;
+  window.scrollTo(0,0);
+  const h = app.querySelector("h1,h2");
+  if (h && step > 0) h.focus({preventScroll:true});
+}
+function render(){
+  clearTimeout(timer); timer = 0;
+  hideToast();
+  if (step === 0) renderStart();
+  else if (step < RESULT) renderQuestion();
+  else renderResult();
+}
+function go(n){
+  step = n;
+  try { history.pushState({step:n},""); } catch(e){}
+  render();
+}
+const reachable = () => seller === null ? 1 : answers.length + 2;
+// 휴대폰의 뒤로 가기로도 이전 질문으로 돌아갑니다
+window.addEventListener("popstate", e => {
+  let n = (e.state && e.state.step) || 0;
+  if (n > reachable()) n = 0;             // 답이 없는 화면으로는 가지 않음
+  step = n; render();
+});
+function reset(){ seller = null; answers = []; }
+
+function renderStart(){
+  show(`<section class="screen start">
+    <p class="logo">${logoSvg(K,O)}딱플</p>
+    <p class="ask">내가 사장님이라면?</p>
+    <h1 tabindex="-1">나의 협찬 섭외<br>유형 테스트</h1>
+    <p class="sub">인플루언서에게 내 상품 소개를 부탁한다면 나는 어떤 사람일까? 장사를 안 해 봤어도 할 수 있어요.</p>
+    <div class="art">${heroArt()}</div>
+    <button class="btn btn-ink" id="startBtn" type="button">테스트 시작하기</button>
+  </section>`);
+  document.getElementById("startBtn").onclick = () => { reset(); go(1); };
+}
+
+function renderQuestion(){
+  const i = step - 2, warm = i < 0, Q = warm ? WARMUP : QUESTIONS[i];
+  const labels = warm ? WARMUP.a : Q.a.map(x => x[0]);
+  const chosen = warm ? seller : answers[i];
+  const past = [[INTRO]];                 // 지금까지 나눈 대화
+  if (!warm) past.push([WARMUP.q, WARMUP.a[seller]], ...QUESTIONS.slice(0,i).map((x,k)=>[x.q, x.a[answers[k]][0]]));
+  show(`<section class="screen">
+    <div class="head"><button class="back" id="backBtn" type="button" aria-label="이전으로">←</button><span class="logo">${logoSvg(O,"#FFF8F1")}딱플</span><span class="count">${warm ? "몸풀기" : `${i+1}/${N}`}</span></div>
+    <div class="dots" role="progressbar" aria-label="진행률" aria-valuemin="0" aria-valuemax="${N}" aria-valuenow="${i+1}">${QUESTIONS.map((_,k)=>progressFace(k<=i)).join("")}</div>
+    <div class="chat">
+      <div class="log" aria-hidden="true">${past.map(([q,a])=>`<p class="q">${q.replace("<br>"," ")}</p>${a ? `<p class="me">${a}</p>` : ""}`).join("")}</div>
+      <div class="from"><span class="face">${miniFace(Q.face)}</span><h2 tabindex="-1">${Q.q}</h2></div>
+      <ul class="opts">${labels.map((t,k)=>`<li><button class="opt" type="button" aria-pressed="${chosen===k}">${t}</button></li>`).join("")}</ul>
+    </div>
+  </section>`);
+  document.getElementById("backBtn").onclick = () => go(step-1);
+  const opts = [...app.querySelectorAll(".opt")];
+  opts.forEach((b,k) => b.onclick = () => {
+    if (timer) return;                    // 두 번 눌러도 한 번만 넘어감
+    if (warm) seller = k; else answers[i] = k;
+    opts.forEach((o,j) => o.setAttribute("aria-pressed", j===k));
+    timer = setTimeout(() => go(step+1), 230);
+  });
+}
+
+function renderResult(){
+  const key = classify(score(answers)), T = TYPES[key], imagine = seller === ONLY_IMAGINE;
+  show(`<section class="screen result" data-type="${key}" style="--c:${T.c};--f:${T.f};--page:${T.bg}">
+    <div class="box"><article class="card">
+      <div class="top"><span>나의 협찬 섭외 유형</span><span class="logo">${logoSvg(T.f,T.c)}딱플</span></div>
+      <h2 tabindex="-1">${T.br}</h2>
+      <p class="line">${T.line}</p>
+      <div class="art">${character(key)}</div>
+      <p class="say">${T.share}</p>
+      <p class="match">잘 맞는 유형<b>${TYPES[T.match].name}</b></p>
+    </article></div>
+    <div class="actions">
+      <button class="btn btn-ink" id="copyBtn" type="button">링크 복사</button>
+      <button class="btn btn-line" id="retryBtn" type="button">다시 하기</button>
+    </div>
+    <div id="copySlot"></div>
+    <section class="service">
+      <p>${imagine ? "딱플은 상품에 어울리는 인플루언서를 찾아 주는 서비스예요. 예시 상품으로 어떻게 골라 주는지 구경해 보세요." : T.msg}</p>
+      <a class="btn" id="tryBtn">${imagine ? "예시 상품으로 구경하기" : "내 상품으로 딱플 써 보기"}</a>
+      <p class="small">체험판이라 추천 계정은 실제 계정이 아닌 예시예요.</p>
+    </section>
+    <p class="foot">수업 프로젝트로 기획한 가상 서비스입니다.</p>
+  </section>`);
+  document.getElementById("copyBtn").onclick = () => copyShare(T);
+  document.getElementById("retryBtn").onclick = () => { reset(); go(0); };
+  document.getElementById("tryBtn").href = SETTINGS.TRY_URL + (imagine ? "?ex=1" : "");
+}
+
+/* ---------- 링크 복사 ---------- */
+function shareText(T){
+  const url = SETTINGS.SHARE_URL || location.href.split(/[?#]/)[0];
+  return `[${T.name}] ${T.share}\n${url}`;
+}
+async function copyShare(T){
+  const text = shareText(T);
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; }
+  catch(e){                               // 일부 앱 안의 브라우저용 예비 방법
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.readOnly = true; ta.style.cssText = "position:fixed;top:0;opacity:0;font-size:16px";
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,text.length);
+    try { ok = document.execCommand("copy"); } catch(_){}
+    ta.remove();
+  }
+  if (ok) return toast("복사했어요! 친구에게 붙여넣어 보세요.");
+  const slot = document.getElementById("copySlot");
+  if (!slot) return;
+  slot.innerHTML = `<div class="copybox"><label for="manual">자동 복사가 막혀 있어요. 아래 글을 길게 눌러 복사해 주세요.</label><textarea id="manual" readonly></textarea></div>`;
+  slot.querySelector("textarea").value = text;
+}
+let toastTimer = 0;
+const toastEl = document.getElementById("toast");
+function toast(m){ toastEl.textContent = m; toastEl.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(hideToast,2200); }
+function hideToast(){ toastEl.classList.remove("show"); }
+
+// 체험 도구에 다녀와도 결과가 남아 있도록 이 탭에만 잠깐 기억
+const KEY = "ddakple-test";
+window.addEventListener("pagehide", () => { try { sessionStorage.setItem(KEY, JSON.stringify({step,seller,answers})); } catch(e){} });
+try {
+  const nav = performance.getEntriesByType("navigation")[0], s = JSON.parse(sessionStorage.getItem(KEY));
+  if (nav && nav.type === "back_forward" && s && s.step === RESULT && s.answers.length === N) { step = s.step; seller = s.seller; answers = s.answers; }
+} catch(e){}
+try { history.replaceState({step},""); } catch(e){}
+render();
+</script>
+</body>
+</html>
